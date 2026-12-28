@@ -710,6 +710,10 @@ describe("any function", function () {
 describe("all function", function () {
     var numbers = getArrayOfNumbers();
 
+    it("Should return true for an empty sequence without calling the predicate", function () {
+        expect([].all(o => { throw new Error("Unexpected predicate call"); })).toBe(true);
+    });
+
     it("Should throw exception if no parameter were passed", function () {
         expect(function () { numbers.all() }).toThrow();
     });
